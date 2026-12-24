@@ -154,3 +154,4 @@ nav{height:66px;border-radius:22px}#bub{border-radius:17px;box-shadow:inset 0 1p
 @media(forced-colors:active){.tb>.me{outline:3px solid Highlight;outline-offset:-3px}.tk{border:2px solid}.card,.btn,.lnk,nav{border:1px solid}.bar{border:1px solid}.bar i{background:Highlight;forced-color-adjust:none}}
 .tk i{font-size:19px}.tk.s i{font-size:16px}.tk.xs i{font-size:13px}.tk.xl i{font-size:36px}.tk.xxl i{font-size:54px}.pc .tk i{font-size:15px}.pc.me .tk i{font-size:19px}
 @media(max-width:18.75em){.plus{width:36px;margin-top:0}nav button{overflow:hidden}.act{flex-wrap:wrap}.cap{flex-wrap:wrap}.post .row{flex-wrap:nowrap}.pill{white-space:normal}}
+.pill{flex:none}

@@ -48,6 +48,21 @@ async function run(req: Request) {
     }
     const [{ h }] = await sql`select extract(hour from now() at time zone 'Europe/Berlin')::int as h`;
     if (h >= 9 && h <= 21) {
+      // doubts: claimed first, so two runs at the same time never tell anyone twice
+      const kinds = (k: string, de: boolean) => ({ run: de ? "Lauf" : "run", gym: de ? "Gym-Training" : "gym session", steps: de ? "Schritte" : "steps" })[k];
+      const open = await sql`update public.activities set told=1 where doubts>=2 and review is null and told=0 returning id,user_id,league_id,kind`;
+      const done = await sql`update public.activities set told=2 where review is not null and told=1 returning id,user_id,league_id,kind,review`;
+      for (const c of [...open, ...done]) {
+        const subs = await sql`select s.*, s.user_id=${c.user_id} as mine, (select name from public.members where user_id=${c.user_id}) as who from private.push_subs s join public.members m on m.user_id=s.user_id where s.user_id=${c.user_id} or (${!c.review} and m.league_id=${c.league_id} and (m.is_admin or m.is_ref))`;
+        for (const s of subs) {
+          const de = s.lang === "de", k = kinds(c.kind, de);
+          const [t, b] = c.review === "ok" ? (de ? ["Anerkannt", `Deine Aktivität (${k}) zählt.`] : ["Accepted", `Your ${k} counts.`])
+            : c.review ? (de ? ["Abgelehnt", `Deine Aktivität (${k}) zählt nicht mehr.`] : ["Rejected", `Your ${k} no longer counts.`])
+            : s.mine ? (de ? ["Deine Aktivität wird geprüft", "Du behältst die Punkte, bis entschieden ist."] : ["Your activity is under review", "You keep the points until it is decided."])
+            : (de ? ["Bitte entscheide", `Zwei Leute zweifeln an ${s.who}: ${k}.`] : ["Please decide", `Two people doubt ${s.who}: ${k}.`]);
+          await send(s as unknown as Sub, t, b, "case-" + c.id, "a-" + c.id);
+        }
+      }
       // daily: only if the season runs and nothing counted yet today, at most once a day
       const due = await sql`
         with d as (select (now() at time zone 'Europe/Berlin')::date as t)
