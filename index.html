@@ -70,10 +70,11 @@ h1{font-size:34px;font-weight:700;line-height:1.1;letter-spacing:-.02em}h2,.tile
 .gate>.lnk,.sheet>.lnk{width:100%;min-height:50px}.facts div{min-height:54px}.facts .lnk{margin:5px 0}
 .sheet .card,.sheet .lnk,.sheet .seg,.sheet .chips button,.sheet .act button:not([aria-pressed=true]){background:#ffffff14}.app[data-look=White] .sheet :is(.card,.lnk,.seg,.chips button,.act button:not([aria-pressed=true])){background:var(--fill)}
 /* photos */
-.fr,.full,.th{border:3px solid #ffffffe6;box-shadow:0 0 0 1px var(--edge),0 4px 14px var(--shade)}.th{border-width:2px}.pic .fr{width:calc(100% - 16px);margin:8px 8px 0;border-radius:21px}.drop .fr{border:0;box-shadow:none;border-radius:28px}.drop .fr img{border-radius:0}.fr img{border-radius:18px}.drop.has{overflow:visible}
+.fr,.full,.th{border:3px solid #ffffffe6;box-shadow:0 0 0 1px var(--edge),0 4px 14px var(--shade)}.th{border-width:2px}.drop .fr{border-radius:26px}.fr img{border-radius:18px}.drop.has{overflow:visible}
 button.pic{aspect-ratio:auto;background:var(--fill);box-shadow:inset 0 0 0 1px var(--edge);border-radius:28px;padding:0}.pic .cap{position:static;inset:auto;background:none;color:var(--ink);padding:14px 16px;border-radius:0}
 .fr{display:block;position:relative;overflow:hidden;width:100%;background:#0003}.fr img,.drop.has .fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.fr .bg{display:none}.fr.tall .bg{display:block;filter:blur(22px) brightness(.7);transform:scale(1.2)}.fr.tall .fg,.drop.has .fr.tall .fg{object-fit:contain}
 .drop.has{height:auto;min-height:0;display:block}.drop.has .fr{max-height:340px;margin:auto}.drop.has .pill{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;margin:0}
+.pic .fr{border:0;box-shadow:none;border-radius:0}.pic .fr img{border-radius:0}button.pic{position:relative;box-shadow:none}button.pic::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--edge);pointer-events:none}
 .full{width:auto;max-width:100%;max-height:58vh;margin:0 auto;object-fit:contain;background:none;border-radius:22px}.wait{width:100%}
 </style>
 <div class="app" id="app" data-look="Sky">
@@ -81,5 +82,5 @@ button.pic{aspect-ratio:auto;background:var(--fill);box-shadow:inset 0 0 0 1px v
 <div id="pager"><main class="page" id="p-home" aria-label="Home"></main><section class="page" id="p-friends" aria-label="Friends"></section><section class="page" id="p-create" aria-label="Create"></section><section class="page" id="p-tasks" aria-label="Tasks"></section><section class="page" id="p-league" aria-label="League"></section></div>
 <div id="sb" aria-hidden="true"></div><div id="toast" class="glass t" role="status"></div><nav id="nav" class="glass t" aria-label="Main"></nav><div id="gate" hidden></div><dialog id="dlg"></dialog></div>
 <script src="supabase.js"></script>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body></html>
