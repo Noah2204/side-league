@@ -1,6 +1,8 @@
 {
 const API='https://emixshqhgphgftunrcyf.supabase.co',KEY='sb_publishable_GQvMS0R8qJLkdLZODR85YA_1cA89xPJ'; // public by design: the database rules protect the data
-const sb=supabase.createClient(API,KEY);
+const sb=supabase.createClient(API,KEY),VER=(document.currentScript.src.match(/v=(\d+)/)||[])[1]||'0';
+/* phones keep old copies for minutes: ask the server for the newest version and reload once if there is one */
+async function update(){try{const v=((await(await fetch('index.html',{cache:'no-store'})).text()).match(/app\.js\?v=(\d+)/)||[])[1];if(!v||+v<=+VER||D?.px||typing()||busy||$('dlg').open||sessionStorage.getItem('sl-up')==v)return;sessionStorage.setItem('sl-up',v);await fetch(location.pathname,{cache:'reload'});location.reload()}catch{}}
 /* ---------- helpers ---------- */
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),DAY=864e5;
 const mem=(k,v)=>{try{if(v===undefined)return localStorage.getItem('sl-'+k);localStorage.setItem('sl-'+k,v)}catch{return null}};
@@ -232,7 +234,7 @@ SH.set=()=>bar2(L('Settings','Einstellungen'))+`<button class="card row tap" dat
   <div><p class="mut sm" style="margin-bottom:8px">${L('Language','Sprache')}</p>${seg('lang',[['de','Deutsch'],['en','English']],lang)}</div><div><p class="mut sm" style="margin-bottom:8px">Look</p>${seg('look',[['Sky',L('Sky','Himmel')],['Black',L('Black','Schwarz')],['White',L('White','Weiß')]],lookIs)}</div>
   <div class="card sm" style="display:grid;gap:6px"><h3>${L('How points work','So gibt es Punkte')}</h3>${(lang=='de'?['Lauf: 10 pro km, bis 21 km am Tag.','Gym: 40 pro 30 Minuten, von 30 bis 90 Minuten am Tag.','Schritte: 1 pro 250, bis 30.000 am Tag. Schritte aus vorher eingetragenen Läufen werden abgezogen.','Tagesaufgabe: 30, 60 oder 90, je nachdem, wie weit du gehst.','Serie: jeden Tag +5 mehr, bis +50. Ein Tag zählt ab 20 Punkten, ein Ruhetag pro Woche ist frei.','Tagesbester: +50. Serienpunkte zählen dafür nicht.','Mit einem Freund trainiert: ×1,2.']:['Run: 10 per km, up to 21 km a day.','Gym: 40 per 30 minutes, from 30 to 90 minutes a day.','Steps: 1 per 250, up to 30,000 a day. Steps from runs logged earlier are taken out.','Daily task: 30, 60 or 90, depending on how far you go.','Streak: +5 more each day, up to +50. A day counts from 20 points, and one rest day a week is free.','Best of the day: +50. Streak points do not count for this.','Training with a friend: ×1.2.']).map(x=>`<p>${x}</p>`).join('')}</div>
   <div class="card sm" style="display:grid;gap:6px"><h3>Fair Play</h3>${(lang=='de'?['Ohne Beweis keine Punkte. Du hast bis 12 Uhr am nächsten Tag Zeit, danach steht der Tagessieger fest.','Jedes Foto zählt nur einmal.','Zwei Meldungen pausieren die Punkte, bis es einen neuen Beweis gibt.','Bist du krank oder verletzt? Mach Pause. Keine Serie ist das wert.']:['No proof, no points. You have until noon the next day, then the winner is final.','Every photo works only once.','Two flags put points on hold until there is new proof.','Sick or injured? Take a break. No streak is worth it.']).map(x=>`<p>${x}</p>`).join('')}</div>
-  <button class="btn two" data-a="out">${L('Log out','Abmelden')}</button><button class="lnk" data-a="wipe">${L('Delete my account and all my data','Mein Konto und alle Daten löschen')}</button>`;
+  <button class="btn two" data-a="out">${L('Log out','Abmelden')}</button><button class="lnk" data-a="wipe">${L('Delete my account and all my data','Mein Konto und alle Daten löschen')}</button><p class="mut sm" style="text-align:center">Version ${VER}</p>`;
 
 /* ---------- actions ---------- */
 const A={
@@ -254,7 +256,7 @@ document.addEventListener('change',e=>{const id=e.target.dataset?.p,f=e.target.f
 $('dlg').addEventListener('click',e=>{if(e.target==$('dlg'))$('dlg').close()});
 const typing=()=>/INPUT/.test(document.activeElement?.tagName)&&document.activeElement.type!='file';
 const refresh=()=>{if(G&&!document.hidden&&!busy&&!typing()&&!$('dlg').open)load().then(ok=>{look();if(ok)draw();else enter()}).catch(()=>{})};
-document.addEventListener('visibilitychange',()=>{if(Date.now()-lastLoad>5e3)refresh()});setInterval(refresh,6e4);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)update();if(Date.now()-lastLoad>5e3)refresh()});setInterval(refresh,6e4);setInterval(()=>{if(!document.hidden)update()},3e5);setTimeout(update,1500);
 const lookBase=look;look=()=>{lookBase();const h=new Date().getHours(),a=$('app');a.dataset.look=='Sky'?a.style.setProperty('--sheet',SHEET[SKYK]):a.style.removeProperty('--sheet')};
 look();navs();ro.observe(P());
 const boot=()=>enter().catch(e=>{$('gate').hidden=false;$('gate').innerHTML=`<div class="gate"><h1>Side League</h1><p>${errText(e)}</p><button class="btn" id="retry">${L('Try again','Noch mal versuchen')}</button></div>`;$('retry').onclick=boot});boot();
